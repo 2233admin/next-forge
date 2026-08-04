@@ -91,8 +91,11 @@ We're going to use the `streamText` function from our AI package to stream the c
 
 ```tsx title="apps/app/app/api/chat/route.ts"
 import { streamText } from '@repo/ai';
+import { wigoloNodes } from '@repo/ai/wigolo';
 import { log } from '@repo/observability/log';
 import { models } from '@repo/ai/lib/models';
+
+export const runtime = 'nodejs';
 
 export const POST = async (req: Request) => {
   const body = await req.json();
@@ -105,12 +108,23 @@ export const POST = async (req: Request) => {
     model: models.chat,
     system: 'You are a helpful assistant.',
     messages,
+    tools: wigoloNodes,
   });
 
   log.info('🤖 Streaming response...');
   return result.toDataStreamResponse();
 };
 ```
+
+The Wigolo tools run the vendored implementation directly in the route process.
+They do not start an MCP server or invoke `npx`. Set `WIGOLO_DATA_DIR` to a
+persistent writable directory for cache, semantic search, diff, and watch data.
+Use a Node.js 20+ server runtime; Edge and Bun runtimes cannot load Wigolo's
+native SQLite extensions. A serverless ephemeral filesystem will not preserve
+the local cache between instances. The repository's `bun dev` command still
+works: Bun orchestrates the workspace, while the Next.js process runs on Node.
+Loopback targets are blocked in embedded mode; only a trusted local deployment
+should opt in with `WIGOLO_SERVE_ALLOW_LOCAL_TARGETS=1`.
 
 ## 5. Update the app
 

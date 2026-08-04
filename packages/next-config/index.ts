@@ -2,6 +2,14 @@ import withBundleAnalyzer from "@next/bundle-analyzer";
 import type { NextConfig } from "next";
 
 export const config: NextConfig = {
+  serverExternalPackages: [
+    "@napi-rs/keyring",
+    "chrome-remote-interface",
+    "fastembed",
+    "patchright",
+    "sqlite-vec",
+    "wreq-js",
+  ],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

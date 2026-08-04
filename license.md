@@ -1,3 +1,7 @@
+The vendored Wigolo package under `packages/wigolo` is excluded from this MIT
+license and remains licensed under AGPL-3.0-only. See
+`packages/wigolo/LICENSE` and `packages/wigolo/UPSTREAM.md`.
+
 MIT License
 
 Copyright (c) 2025 Vercel

@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "clean": "git clean -xdf .cache .turbo dist node_modules",
+    "test": "vitest run wigolo.test.ts",
     "typecheck": "tsc --noEmit --emitDeclarationOnly false"
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.41",
+    "@repo/wigolo": "workspace:*",
     "@t3-oss/env-nextjs": "^0.13.10",
     "ai": "^6.0.116",
     "react": "19.2.4",
@@ -19,6 +21,7 @@
     "@repo/typescript-config": "workspace:*",
     "@types/node": "25.3.5",
     "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3"
+    "@types/react-dom": "19.2.3",
+    "vitest": "^4.0.18"
   }
 }
